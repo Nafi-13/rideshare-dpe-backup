@@ -17,24 +17,21 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
     @Override
     public List<Driver> rankDrivers(List<Driver> drivers) {
         log.info(Constants.LOG_RANKING_START, drivers.size());
-        
+
+        // Basic null/empty check
         if (drivers.isEmpty()) {
             log.warn(Constants.NO_DRIVERS_MESSAGE);
-            throw new IllegalArgumentException(Constants.NO_DRIVERS_MESSAGE);
+            return new ArrayList<>(); // Return empty list instead of throwing exception
         }
-        
-        if (drivers.size() > Constants.MAX_DRIVERS_TO_RANK) {
-            throw new IllegalArgumentException("Too many drivers provided. Maximum allowed: " + Constants.MAX_DRIVERS_TO_RANK);
-        }
-        
+
         // Create a copy to avoid modifying the original list
         List<Driver> rankedDrivers = new ArrayList<>(drivers);
-        
-        // For now, just shuffle randomly (dummy implementation)
+
+        // Dummy implementation - just shuffle randomly
         Collections.shuffle(rankedDrivers);
-        
+
         log.info(Constants.LOG_RANKING_SUCCESS, rankedDrivers.size());
-        
+
         return rankedDrivers;
     }
 }
