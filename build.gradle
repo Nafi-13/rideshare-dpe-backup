@@ -33,6 +33,10 @@ dependencies {
     // For async processing
     implementation 'org.springframework.boot:spring-boot-starter-webflux'
 
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
     // JSON processing (included in spring-boot-starter-web)
     implementation 'com.fasterxml.jackson.core:jackson-databind'
 
@@ -44,6 +48,10 @@ dependencies {
 
     // Testing
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+
+    
 
     // For future integrations (commented for now)
     // implementation 'org.springframework.kafka:spring-kafka'
