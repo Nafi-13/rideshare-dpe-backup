@@ -1,0 +1,56 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.technonext'
+version = '0.0.1-SNAPSHOT'
+description = 'Trip Driver Selection Service - Microservice for ranking and selecting best drivers'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot Starters
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // For async processing
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+
+    // JSON processing (included in spring-boot-starter-web)
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+    // Configuration processor
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+
+    // Development tools
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    // For future integrations (commented for now)
+    // implementation 'org.springframework.kafka:spring-kafka'
+    // implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    // implementation 'org.springframework.boot:spring-boot-starter-data-cassandra'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
