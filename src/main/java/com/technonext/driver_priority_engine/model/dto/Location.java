@@ -1,6 +1,5 @@
 package com.technonext.driver_priority_engine.model.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
