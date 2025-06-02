@@ -1,7 +1,7 @@
 package com.technonext.driver_priority_engine.service.impl;
 
 import com.technonext.driver_priority_engine.common.constant.Constants;
-import com.technonext.driver_priority_engine.model.dto.Driver;
+import com.technonext.driver_priority_engine.model.dto.PriorityEngineRequestDTO;
 import com.technonext.driver_priority_engine.service.DriverPriorityService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -15,23 +15,26 @@ import java.util.List;
 public class DriverPriorityServiceImpl implements DriverPriorityService {
 
     @Override
-    public List<Driver> rankDrivers(List<Driver> drivers) {
+    public List<PriorityEngineRequestDTO> rankDrivers(List<PriorityEngineRequestDTO> drivers) {
         log.info(Constants.LOG_RANKING_START, drivers.size());
 
-        // Basic null/empty check
         if (drivers.isEmpty()) {
             log.warn(Constants.NO_DRIVERS_MESSAGE);
-            return new ArrayList<>(); // Return empty list instead of throwing exception
+            return new ArrayList<>();
         }
 
-        // Create a copy to avoid modifying the original list
-        List<Driver> rankedDrivers = new ArrayList<>(drivers);
+        List<PriorityEngineRequestDTO> rankedDrivers = new ArrayList<>(drivers);
 
-        // Dummy implementation - just shuffle randomly
+        // TODO: Implement actual ranking algorithm based on:
+        // - serviceType and serviceOption matching
+        // - location proximity
+        // - fare consideration
+        // - ETA calculations
+        // For now, just shuffle randomly
         Collections.shuffle(rankedDrivers);
 
         log.info(Constants.LOG_RANKING_SUCCESS, rankedDrivers.size());
-
         return rankedDrivers;
     }
 }
+

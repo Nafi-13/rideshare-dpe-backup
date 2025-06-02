@@ -3,7 +3,7 @@ package com.technonext.driver_priority_engine.controller;
 import com.technonext.driver_priority_engine.common.constant.AppRoutes;
 import com.technonext.driver_priority_engine.common.constant.Constants;
 import com.technonext.driver_priority_engine.model.common.ApiResponse;
-import com.technonext.driver_priority_engine.model.dto.Driver;
+import com.technonext.driver_priority_engine.model.dto.PriorityEngineRequestDTO;
 import com.technonext.driver_priority_engine.service.DriverPriorityService;
 import com.technonext.driver_priority_engine.util.ApiResponseUtil;
 import lombok.RequiredArgsConstructor;
@@ -23,15 +23,16 @@ public class DriverPriorityController {
     private final DriverPriorityService driverPriorityService;
 
     @PostMapping(AppRoutes.DriverPriorityController.RANK_DRIVERS)
-    public ResponseEntity<ApiResponse<List<Driver>>> rankDrivers(@Valid @RequestBody List<Driver> drivers) {
+    public ResponseEntity<ApiResponse<List<PriorityEngineRequestDTO>>> rankDrivers(
+            @Valid @RequestBody List<PriorityEngineRequestDTO> drivers) {
 
         log.info(Constants.LOG_REQUEST_RECEIVED, drivers.size());
 
-        List<Driver> rankedDrivers = driverPriorityService.rankDrivers(drivers);
+        List<PriorityEngineRequestDTO> rankedDrivers = driverPriorityService.rankDrivers(drivers);
 
         log.info(Constants.LOG_RANKING_SUCCESS, rankedDrivers.size());
 
-        ApiResponse<List<Driver>> response = ApiResponseUtil.success(
+        ApiResponse<List<PriorityEngineRequestDTO>> response = ApiResponseUtil.success(
                 Constants.SUCCESS_MESSAGE,
                 rankedDrivers
         );
