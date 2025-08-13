@@ -41,7 +41,7 @@ build_image_dev:
 push_image_dev:
   stage: push_dev
   needs:
-    - trivy_scan
+    - build_image_dev
   script:
     - echo "Pushing the Docker image..."
     - docker push $IMAGE_NAME:$TAG
