@@ -1,15 +1,25 @@
-server:
-  port: 8080
-
 spring:
   application:
     name: driver-priority-engine
-
+  profiles:
+    active: dev
+server:
+  port: 8087
 management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,metrics,prometheus,info
   endpoint:
     health:
       show-details: always
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+      environment: ${spring.profiles.active:default}
+  prometheus:
+    metrics:
+      export:
+        enabled: true
