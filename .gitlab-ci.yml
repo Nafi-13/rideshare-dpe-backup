@@ -9,7 +9,8 @@ stages:
   - push_dev
 
 variables:
-  REGISTRY: "registry.tnsl.rideshare/rideshare"
+  #REGISTRY: "registry.tnsl.rideshare/rideshare"
+  REGISTRY: "192.168.169.66/rideshare"
   IMAGE_NAME: "$REGISTRY/driver-priority-api"
   #TAG: ${CI_PIPELINE_IID}
   TAG: ${CI_COMMIT_SHORT_SHA}
