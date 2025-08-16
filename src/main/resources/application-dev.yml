@@ -1,7 +1,7 @@
 spring:
   jpa:
     hibernate:
-      ddl-auto: create
+      ddl-auto: update
   datasource:
     username: ${SPRING_POSTGRES_USERNAME:postgres}
     password: ${SPRING_POSTGRES_PASSWORD:123456}
@@ -13,7 +13,7 @@ spring:
       connect-timeout: 2s
       password: ${SPRING_REDIS_PASSWORD:}
   kafka:
-    bootstrap-servers: ${SPRING_KAFKA_HOST:10.70.34.58}:${SPRING_KAFKA_PORT:9092}
+    bootstrap-servers: ${SPRING_KAFKA_HOST:localhost}:${SPRING_KAFKA_PORT:9092}
     consumer:
       group-id: ${SPRING_KAFKA_CONSUMER_GROUP_ID:dpe-service-group}
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
