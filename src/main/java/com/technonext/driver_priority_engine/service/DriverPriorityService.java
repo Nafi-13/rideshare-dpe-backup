@@ -1,9 +1,11 @@
 package com.technonext.driver_priority_engine.service;
 
+import com.technonext.driver_priority_engine.model.dto.DpeRequest;
+import com.technonext.driver_priority_engine.model.dto.DpeResponse;
 import com.technonext.driver_priority_engine.model.dto.PriorityEngineRequestDTO;
 
 import java.util.List;
 
 public interface DriverPriorityService {
-    List<PriorityEngineRequestDTO> rankDrivers(List<PriorityEngineRequestDTO> drivers);
+    DpeResponse rankDrivers(DpeRequest dpeRequest);
 }
