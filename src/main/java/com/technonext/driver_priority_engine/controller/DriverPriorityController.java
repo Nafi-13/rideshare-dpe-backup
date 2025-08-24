@@ -24,24 +24,6 @@ public class DriverPriorityController {
 
     private final DriverPriorityService driverPriorityService;
 
-//    @PostMapping(AppRoutes.DriverPriorityController.RANK_DRIVERS)
-//    public ResponseEntity<ApiResponse<List<PriorityEngineRequestDTO>>> rankDrivers(
-//            @Valid @RequestBody List<PriorityEngineRequestDTO> drivers) {
-//
-//        log.info(Constants.LOG_REQUEST_RECEIVED, drivers.size());
-//
-//        List<PriorityEngineRequestDTO> rankedDrivers = driverPriorityService.rankDrivers(drivers);
-//
-//        log.info(Constants.LOG_RANKING_SUCCESS, rankedDrivers.size());
-//
-//        ApiResponse<List<PriorityEngineRequestDTO>> response = ApiResponseUtil.success(
-//                Constants.SUCCESS_MESSAGE,
-//                rankedDrivers
-//        );
-//
-//        return ResponseEntity.ok(response);
-//    }
-
     @PostMapping(AppRoutes.DriverPriorityController.RANK_DRIVERS)
     public ResponseEntity<ApiResponse<DpeResponse>> rankDrivers(
             @Valid @RequestBody DpeRequest dpeRequest) {
