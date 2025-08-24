@@ -15,11 +15,11 @@ import java.math.BigDecimal;
 @EqualsAndHashCode(callSuper = true)
 public class PriorityFactor extends AuditableEntity {
 
-    @Column(name = "name", nullable = false, length = 100)
+    @Column(name = "name", unique = true, nullable = false, length = 100)
     private String name;
 
-    @Column(name = "weight", nullable = false, precision = 5, scale = 2)
-    private BigDecimal weight;
+    @Column(name = "weight", nullable = false)
+    private double weight;
 
     @Column(name = "is_active", nullable = false)
     private Boolean isActive = true;

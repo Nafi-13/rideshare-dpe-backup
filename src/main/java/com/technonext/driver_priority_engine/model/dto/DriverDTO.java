@@ -14,7 +14,7 @@ public class DriverDTO {
     private List<String> preferred_destinations;
     private double driver_distance_to_pick_up;
     private double driver_time_to_pick_up;
-    private Integer order;
+    private int order;
     private double score;
-    private Object reason;
+    private String reason;
 }
