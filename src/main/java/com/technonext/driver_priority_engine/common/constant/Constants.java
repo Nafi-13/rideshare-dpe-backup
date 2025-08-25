@@ -8,6 +8,9 @@ public final class Constants {
     public static final String VALIDATION_ERROR_MESSAGE = "Validation failed";
     public static final String INTERNAL_ERROR_MESSAGE = "Internal server error occurred";
 
+    //Priority Factors Configuration Messages
+    public static final String FETCH_FACTORS = "Fetched Priority Factor Data Successfully";
+
     // Business Logic Constants
     public static final int MAX_DRIVERS_TO_RANK = 50;
     public static final int DEFAULT_RANKING_LIMIT = 10;

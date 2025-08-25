@@ -26,13 +26,13 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
     @Override
     public DpeResponse rankDrivers(DpeRequest dpeRequest) {
         List<DriverDTO> drivers = dpeRequest.getDrivers();
-        Map<String, Double> weights = loadWeightsFromDB();
 
         List<DriverDTO> allowedDrivers = new ArrayList<>();
         List<DriverDTO> rejectedDrivers = new ArrayList<>();
 
         List<DriverDTO> filteredDrivers = applyPreferences(dpeRequest, drivers, rejectedDrivers);
 
+        Map<String, Double> weights = loadWeightsFromDB();
 
         for (DriverDTO driver : filteredDrivers) {
 
