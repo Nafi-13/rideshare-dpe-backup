@@ -1,8 +1,8 @@
 package com.technonext.driver_priority_engine.model.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.*;
 
-import java.sql.Driver;
 import java.util.List;
 
 @Getter
@@ -11,11 +11,19 @@ import java.util.List;
 @AllArgsConstructor
 public class DpeRequest {
 
-    private String user_id;
-    private String client_trip_request_id;
-    private String trip_search_id;
+    @JsonProperty("user_id")
+    private String userId;
+
+    @JsonProperty("client_trip_request_id")
+    private String clientTripRequestId;
+
+    @JsonProperty("trip_search_id")
+    private String tripSearchId;
+
     private PickupDTO pickup;
+
     private List<PreferenceDTO> preferences;
+
     private List<DriverDTO> drivers;
 
 }

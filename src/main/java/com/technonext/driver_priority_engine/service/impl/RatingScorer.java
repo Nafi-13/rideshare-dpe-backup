@@ -24,6 +24,6 @@ public class RatingScorer implements PriorityScorer {
 
     @Override
     public double score(DpeRequest request, DriverDTO driver) {
-        return Objects.nonNull(driver.getDriver_rating()) ? driver.getDriver_rating() / MAX_RATING : 0.0;
+        return Objects.nonNull(driver.getDriverRating()) ? driver.getDriverRating() / MAX_RATING : 0.0;
     }
 }

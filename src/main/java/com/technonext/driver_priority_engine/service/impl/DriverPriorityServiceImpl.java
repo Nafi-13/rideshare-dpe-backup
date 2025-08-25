@@ -49,9 +49,9 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
         sortAndRankAllowedDrivers(allowedDrivers);
 
         return DpeResponse.builder()
-                .user_id(dpeRequest.getUser_id())
-                .client_trip_request_id(dpeRequest.getClient_trip_request_id())
-                .trip_search_id(dpeRequest.getTrip_search_id())
+                .user_id(dpeRequest.getUserId())
+                .client_trip_request_id(dpeRequest.getClientTripRequestId())
+                .trip_search_id(dpeRequest.getTripSearchId())
                 .pickup(dpeRequest.getPickup())
                 .preferences(dpeRequest.getPreferences())
                 .allowed_drivers(allowedDrivers)
@@ -100,7 +100,7 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
             switch (preference.getKey()) {
                 case "rating_greater_than":
                     double minRating = Double.parseDouble(preference.getValue().toString());
-                    filteredDrivers.removeIf(driver -> driver.getDriver_rating() < minRating &&
+                    filteredDrivers.removeIf(driver -> driver.getDriverRating() < minRating &&
                             rejectedDrivers.add(driver))
                     ;
                     break;
@@ -126,8 +126,8 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
 
     private boolean isExcludedByVehicleType(DriverDTO driver, List<VehicleDTO> excludedVehicles) {
         return excludedVehicles.stream().anyMatch(excludedVehicle ->
-                driver.getAssigned_vehicle().getName().equals(excludedVehicle.getName()) &&
-                        driver.getAssigned_vehicle().getModel().equals(excludedVehicle.getModel()));
+                driver.getAssignedVehicle().getName().equals(excludedVehicle.getName()) &&
+                        driver.getAssignedVehicle().getModel().equals(excludedVehicle.getModel()));
     }
 }
 

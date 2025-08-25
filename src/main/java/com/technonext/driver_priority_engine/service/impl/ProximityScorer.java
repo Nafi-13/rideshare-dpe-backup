@@ -20,7 +20,7 @@ public class ProximityScorer implements PriorityScorer {
 
     @Override
     public double score(DpeRequest request, DriverDTO driver) {
-        double distance = driver.getDriver_distance_to_pick_up();
+        double distance = driver.getDriverDistanceToPickUp();
         return 1.0 / (1.0 + distance);
     }
 

@@ -23,7 +23,7 @@ public class AssignedVehicleScorer implements PriorityScorer {
 
     @Override
     public double score(DpeRequest request, DriverDTO driver) {
-        int vehicleYear = driver.getAssigned_vehicle().getYear();
+        int vehicleYear = driver.getAssignedVehicle().getYear();
         int currentYear = LocalDate.now().getYear();
 
         int maxPossibleYearDifference = currentYear - MINIMUM_YEAR;
