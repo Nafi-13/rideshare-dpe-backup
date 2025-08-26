@@ -20,7 +20,7 @@ public class DriverDTO {
     private VehicleDTO assignedVehicle;
 
     @JsonProperty("preferred_destinations")
-    private List<String> preferredDestinations;
+    private Object preferredDestinations;
 
     @JsonProperty("driver_distance_to_pick_up")
     private double driverDistanceToPickUp;

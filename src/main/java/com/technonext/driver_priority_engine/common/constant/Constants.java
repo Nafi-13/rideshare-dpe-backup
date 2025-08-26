@@ -7,6 +7,9 @@ public final class Constants {
     public static final String NO_DRIVERS_MESSAGE = "No drivers provided for ranking";
     public static final String VALIDATION_ERROR_MESSAGE = "Validation failed";
     public static final String INTERNAL_ERROR_MESSAGE = "Internal server error occurred";
+    public static final String RATING_PREFERENCE_NOT_MATCHED = "Rating is below preferred rating";
+    public static final String VEHICLE_PREFERENCE_NOT_MATCHED = "Vehicle type not preferred";
+    public static final String SCORE_BELOW_THRESHOLD = "Driver score is below threshold";
 
     //Priority Factors Configuration Messages
     public static final String FETCH_FACTORS = "Fetched Priority Factor Data Successfully";

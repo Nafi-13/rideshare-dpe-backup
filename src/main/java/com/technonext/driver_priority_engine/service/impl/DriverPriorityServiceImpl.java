@@ -1,6 +1,7 @@
 package com.technonext.driver_priority_engine.service.impl;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.technonext.driver_priority_engine.common.constant.Constants;
 import com.technonext.driver_priority_engine.model.dto.*;
 import com.technonext.driver_priority_engine.model.entity.PriorityFactor;
 import com.technonext.driver_priority_engine.repository.PriorityFactorsRepository;
@@ -18,7 +19,7 @@ import java.util.stream.IntStream;
 @Slf4j
 @RequiredArgsConstructor
 public class DriverPriorityServiceImpl implements DriverPriorityService {
-    private final PriorityFactorsRepository factorRepo;
+    private final PriorityFactorsRepository priorityFactorsRepository;
     private static final double MIN_SCORE_THRESHOLD = 0.60;
     private final ObjectMapper objectMapper;
     private final List<PriorityScorer> scorers;
@@ -30,17 +31,20 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
         List<DriverDTO> allowedDrivers = new ArrayList<>();
         List<DriverDTO> rejectedDrivers = new ArrayList<>();
 
-        List<DriverDTO> filteredDrivers = applyPreferences(dpeRequest, drivers, rejectedDrivers);
+        if (dpeRequest.getPreferences() != null && !dpeRequest.getPreferences().isEmpty())
+        {
+            drivers = applyPreferences(dpeRequest, drivers, rejectedDrivers);
+        }
 
         Map<String, Double> weights = loadWeightsFromDB();
 
-        for (DriverDTO driver : filteredDrivers) {
-
+        for (DriverDTO driver : drivers) {
             double score = calculateDriverScore(dpeRequest, driver, weights);
             driver.setScore(score);
             if (score >= MIN_SCORE_THRESHOLD) {
                 allowedDrivers.add(driver);
             } else {
+                driver.setReason(Constants.SCORE_BELOW_THRESHOLD);
                 rejectedDrivers.add(driver);
             }
 
@@ -66,12 +70,10 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
     }
 
     private Map<String, Double> loadWeightsFromDB() {
-        List<PriorityFactor> factors = factorRepo.findAll();
+        List<PriorityFactor> factors = priorityFactorsRepository.findAllByIsActiveTrue();
         Map<String, Double> weights = new HashMap<>();
         for (PriorityFactor factor : factors) {
-            if (factor.getIsActive()) {
                 weights.put(factor.getName().toUpperCase(), factor.getWeight());
-            }
         }
         return weights;
     }
@@ -92,36 +94,43 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
         return Math.floor(totalScore * 100) / 100.0;
     }
 
-
     private List<DriverDTO> applyPreferences(DpeRequest request, List<DriverDTO> drivers, List<DriverDTO> rejectedDrivers) {
-        List<DriverDTO> filteredDrivers = new ArrayList<>(drivers);
 
-        for (PreferenceDTO preference : request.getPreferences()) {
-            switch (preference.getKey()) {
-                case "rating_greater_than":
-                    double minRating = Double.parseDouble(preference.getValue().toString());
-                    filteredDrivers.removeIf(driver -> driver.getDriverRating() < minRating &&
-                            rejectedDrivers.add(driver))
-                    ;
+        for (DriverDTO driver : new ArrayList<>(drivers)) {
+            for (PreferenceDTO preference : request.getPreferences()) {
+                boolean rejectDriver = false;
+
+                switch (preference.getKey()) {
+                    case "rating_greater_than":
+                        double minRating = Double.parseDouble(preference.getValue().toString());
+                        if (driver.getDriverRating() < minRating) {
+                            rejectDriver = true;
+                            driver.setReason(Constants.RATING_PREFERENCE_NOT_MATCHED);
+                        }
+                        break;
+                    case "excluded_vehicle_type":
+                        if (preference.getValue() instanceof List) {
+                            List<VehicleDTO> excludedVehicles = ((List<?>) preference.getValue()).stream()
+                                    .map(item -> objectMapper.convertValue(item, VehicleDTO.class))
+                                    .toList();
+                            if (isExcludedByVehicleType(driver, excludedVehicles)) {
+                                rejectDriver = true;
+                                driver.setReason(Constants.VEHICLE_PREFERENCE_NOT_MATCHED);
+                            }
+                        }
+                        break;
+                    default:
+                        break;
+                }
+                if (rejectDriver) {
+                    rejectedDrivers.add(driver);
+                    drivers.remove(driver);
                     break;
-
-                case "excluded_vehicle_type":
-                    if (preference.getValue() instanceof List) {
-                        List<VehicleDTO> excludedVehicles = ((List<?>) preference.getValue()).stream()
-                                .map(item -> objectMapper.convertValue(item, VehicleDTO.class))
-                                .collect(Collectors.toList());
-
-                        filteredDrivers.removeIf(driver -> isExcludedByVehicleType(driver, excludedVehicles) &&
-                                rejectedDrivers.add(driver));
-                    }
-                    break;
-
-                default:
-                    break;
+                }
             }
         }
 
-        return filteredDrivers;
+        return drivers;
     }
 
     private boolean isExcludedByVehicleType(DriverDTO driver, List<VehicleDTO> excludedVehicles) {
