@@ -10,11 +10,11 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class DpeResponse {
-    private String user_id;
-    private String client_trip_request_id;
-    private String trip_search_id;
+    private String userId;
+    private String clientTripRequestId;
+    private String tripSearchId;
     private PickupDTO pickup;
     private List<PreferenceDTO> preferences;
-    private List<DriverDTO> allowed_drivers;
-    private List<DriverDTO> rejected_drivers;
+    private List<DriverDTO> allowedDrivers;
+    private List<DriverDTO> rejectedDrivers;
 }

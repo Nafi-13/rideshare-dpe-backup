@@ -9,18 +9,20 @@ import com.technonext.driver_priority_engine.service.DriverPriorityService;
 import com.technonext.driver_priority_engine.service.PriorityScorer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class DriverPriorityServiceImpl implements DriverPriorityService {
+
+    @Value("${app-config.min-score-threshold}")
+    private double minScoreThreshold;
     private final PriorityFactorsRepository priorityFactorsRepository;
-    private static final double MIN_SCORE_THRESHOLD = 0.60;
     private final ObjectMapper objectMapper;
     private final List<PriorityScorer> scorers;
 
@@ -41,7 +43,7 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
         for (DriverDTO driver : drivers) {
             double score = calculateDriverScore(dpeRequest, driver, weights);
             driver.setScore(score);
-            if (score >= MIN_SCORE_THRESHOLD) {
+            if (score >= minScoreThreshold) {
                 allowedDrivers.add(driver);
             } else {
                 driver.setReason(Constants.SCORE_BELOW_THRESHOLD);
@@ -53,13 +55,13 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
         sortAndRankAllowedDrivers(allowedDrivers);
 
         return DpeResponse.builder()
-                .user_id(dpeRequest.getUserId())
-                .client_trip_request_id(dpeRequest.getClientTripRequestId())
-                .trip_search_id(dpeRequest.getTripSearchId())
+                .userId(dpeRequest.getUserId())
+                .clientTripRequestId(dpeRequest.getClientTripRequestId())
+                .tripSearchId(dpeRequest.getTripSearchId())
                 .pickup(dpeRequest.getPickup())
                 .preferences(dpeRequest.getPreferences())
-                .allowed_drivers(allowedDrivers)
-                .rejected_drivers(rejectedDrivers)
+                .allowedDrivers(allowedDrivers)
+                .rejectedDrivers(rejectedDrivers)
                 .build();
     }
 
