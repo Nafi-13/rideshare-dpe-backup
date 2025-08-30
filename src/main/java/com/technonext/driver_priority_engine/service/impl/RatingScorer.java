@@ -3,6 +3,7 @@ package com.technonext.driver_priority_engine.service.impl;
 import com.technonext.driver_priority_engine.model.dto.DpeRequest;
 import com.technonext.driver_priority_engine.model.dto.DriverDTO;
 import com.technonext.driver_priority_engine.service.PriorityScorer;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
@@ -10,7 +11,8 @@ import java.util.Objects;
 @Component
 public class RatingScorer implements PriorityScorer {
 
-    private final double MAX_RATING = 5.0;
+    @Value("${app-config.max-rating}")
+    private double maxRating;
 
     @Override
     public String name() {
@@ -24,6 +26,6 @@ public class RatingScorer implements PriorityScorer {
 
     @Override
     public double score(DpeRequest request, DriverDTO driver) {
-        return Objects.nonNull(driver.getDriverRating()) ? driver.getDriverRating() / MAX_RATING : 0.0;
+        return Objects.nonNull(driver.getDriverRating()) ? driver.getDriverRating() / maxRating : 0.0;
     }
 }

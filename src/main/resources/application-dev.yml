@@ -28,3 +28,4 @@ spring:
 app-config:
   min-score-threshold: ${MIN_SCORE_THRESHOLD:0.60}
   minimum-year: ${MINIMUM_YEAR:2000}
+  max-rating: ${MAX_RATING:5.0}
