@@ -75,7 +75,7 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
         List<PriorityFactor> factors = priorityFactorsRepository.findAllByIsActiveTrue();
         Map<String, Double> weights = new HashMap<>();
         for (PriorityFactor factor : factors) {
-                weights.put(factor.getName().toUpperCase(), factor.getWeight());
+                weights.put(factor.getName().toUpperCase(), factor.getWeight().doubleValue());
         }
         return weights;
     }

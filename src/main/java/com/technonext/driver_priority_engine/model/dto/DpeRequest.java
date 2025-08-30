@@ -11,13 +11,10 @@ import java.util.List;
 @AllArgsConstructor
 public class DpeRequest {
 
-    @JsonProperty("user_id")
     private String userId;
 
-    @JsonProperty("client_trip_request_id")
     private String clientTripRequestId;
 
-    @JsonProperty("trip_search_id")
     private String tripSearchId;
 
     private PickupDTO pickup;

@@ -18,7 +18,7 @@ public class AppRoutes {
 
         //Priority Factors
         public static final String GET_PRIORITY_FACTORS = "/factors";
-        public static final String GET_PRIORITY_FACTOR_BY_ID = "/factor/{id}";
+        public static final String GET_PRIORITY_FACTOR_BY_ID = "/factors/{id}";
         public static final String CREATE_OR_UPDATE_PRIORITY_FACTOR = "/create-or-update";
         public static final String DELETE_PRIORITY_FACTOR = "/delete/{id}";
 

@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
 
@@ -30,7 +31,7 @@ public class PriorityFactorConfigurationServiceImpl implements PriorityFactorCon
         }
 
         priorityFactor.setName(priorityFactorDTO.getName());
-        priorityFactor.setWeight(priorityFactorDTO.getWeight());
+        priorityFactor.setWeight(BigDecimal.valueOf(priorityFactorDTO.getWeight()));
         priorityFactor.setIsActive(priorityFactorDTO.getIsActive());
         priorityFactorRepository.save(priorityFactor);
         return priorityFactor;
