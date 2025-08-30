@@ -1,9 +1,11 @@
 package com.technonext.driver_priority_engine.model.enums;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public enum ServiceType {
-    CAR,
-    BIKE,
-    CNG,
-    WALKER,
-    CYCLIST
+    @JsonProperty("car") CAR,
+    @JsonProperty("bike") BIKE,
+    @JsonProperty("cng") CNG,
+    @JsonProperty("walker") WALKER,
+    @JsonProperty("cyclist") CYCLIST
 }
