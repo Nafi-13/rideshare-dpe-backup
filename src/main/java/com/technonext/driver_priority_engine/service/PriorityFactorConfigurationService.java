@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface PriorityFactorConfigurationService {
     PriorityFactor createOrUpdatePriorityFactor(PriorityFactorConfigureDTO priorityFactorDTO);
-    PriorityFactor getPriorityFactor(Long id);
+    PriorityFactor getPriorityFactor(String id);
     List<PriorityFactor> getAllPriorityFactors();
-    void deletePriorityFactor(Long id);
+    void deletePriorityFactor(String pId);
 }

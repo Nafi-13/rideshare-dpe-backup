@@ -4,7 +4,7 @@ import lombok.Data;
 
 @Data
 public class PriorityFactorConfigureDTO {
-    private Long id;
+    private String pid;
     private String name;
     private double weight;
     private Boolean isActive;

@@ -36,11 +36,11 @@ public class PriorityFactorSetupController {
 
     @Operation(summary = "Get a Single Priority Factor", description = "Retrieve a Priority Factor by its ID")
     @GetMapping(AppRoutes.DriverPriorityAdminController.GET_PRIORITY_FACTOR_BY_ID)
-    public ResponseEntity<ApiResponse<PriorityFactor>> getPriorityFactor(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<PriorityFactor>> getPriorityFactor(@PathVariable String pId) {
         return ResponseEntity.ok(
                 ApiResponseUtil.success(
                         Constants.FETCH_FACTORS,
-                        priorityFactorConfigurationService.getPriorityFactor(id)
+                        priorityFactorConfigurationService.getPriorityFactor(pId)
                 )
         );
     }
@@ -58,8 +58,8 @@ public class PriorityFactorSetupController {
 
     @Operation(summary = "Delete a Priority Factor", description = "Delete a Priority Factor by its ID")
     @DeleteMapping(AppRoutes.DriverPriorityAdminController.DELETE_PRIORITY_FACTOR)
-    public ResponseEntity<ApiResponse<Void>> deletePriorityFactor(@PathVariable Long id) {
-        priorityFactorConfigurationService.deletePriorityFactor(id);
+    public ResponseEntity<ApiResponse<Void>> deletePriorityFactor(@PathVariable String pId) {
+        priorityFactorConfigurationService.deletePriorityFactor(pId);
         return ResponseEntity.ok(
                 ApiResponseUtil.success(
                         "Priority Factor deleted successfully",

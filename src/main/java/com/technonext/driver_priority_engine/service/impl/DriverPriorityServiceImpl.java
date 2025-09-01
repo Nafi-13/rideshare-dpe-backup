@@ -2,6 +2,7 @@ package com.technonext.driver_priority_engine.service.impl;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.technonext.driver_priority_engine.common.constant.Constants;
+import com.technonext.driver_priority_engine.config.redisConfig.service.RedisService;
 import com.technonext.driver_priority_engine.model.dto.*;
 import com.technonext.driver_priority_engine.model.entity.PriorityFactor;
 import com.technonext.driver_priority_engine.repository.PriorityFactorsRepository;
@@ -12,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.util.*;
 import java.util.stream.IntStream;
 
@@ -25,6 +27,8 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
     private final PriorityFactorsRepository priorityFactorsRepository;
     private final ObjectMapper objectMapper;
     private final List<PriorityScorer> scorers;
+    private static final String PRIORITY_WEIGHTS_CACHE_KEY = "priorityWeights:all";
+    private final RedisService redisService;
 
     @Override
     public DpeResponse rankDrivers(DpeRequest dpeRequest) {
@@ -73,10 +77,14 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
     }
 
     private Map<String, Double> loadWeightsFromDB() {
-        List<PriorityFactor> factors = priorityFactorsRepository.findAllByIsActiveTrue();
-        Map<String, Double> weights = new HashMap<>();
-        for (PriorityFactor factor : factors) {
+        Map weights = redisService.get(PRIORITY_WEIGHTS_CACHE_KEY, Map.class);
+        if (weights.isEmpty()) {
+            List<PriorityFactor> factors = priorityFactorsRepository.findAllByIsActiveTrue();
+            weights = new HashMap<>();
+            for (PriorityFactor factor : factors) {
                 weights.put(factor.getName().toUpperCase(), factor.getWeight().doubleValue());
+            }
+            redisService.set(PRIORITY_WEIGHTS_CACHE_KEY, weights);
         }
         return weights;
     }
@@ -141,5 +149,20 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
                 driver.getAssignedVehicle().getName().equals(excludedVehicle.getName()) &&
                         driver.getAssignedVehicle().getModel().equals(excludedVehicle.getModel()));
     }
+
+    public void evictAndUpdateWeightsCache() {
+
+        redisService.delete(PRIORITY_WEIGHTS_CACHE_KEY);
+
+        List<PriorityFactor> factors = priorityFactorsRepository.findAllByIsActiveTrue();
+        Map<String, Double> weights = new HashMap<>();
+        for (PriorityFactor factor : factors) {
+            weights.put(factor.getName().toUpperCase(), factor.getWeight().doubleValue());
+        }
+
+        redisService.set(PRIORITY_WEIGHTS_CACHE_KEY, weights);
+    }
+
+
 }
 
