@@ -19,6 +19,7 @@ import java.util.Objects;
 public class PriorityFactorConfigurationServiceImpl implements PriorityFactorConfigurationService {
 
     private final PriorityFactorsRepository priorityFactorRepository;
+    private final DriverPriorityServiceImpl driverPriorityService;
 
     @Override
     public PriorityFactor createOrUpdatePriorityFactor(PriorityFactorConfigureDTO priorityFactorDTO) {
@@ -34,6 +35,8 @@ public class PriorityFactorConfigurationServiceImpl implements PriorityFactorCon
         priorityFactor.setWeight(BigDecimal.valueOf(priorityFactorDTO.getWeight()));
         priorityFactor.setIsActive(priorityFactorDTO.getIsActive());
         priorityFactorRepository.save(priorityFactor);
+
+        driverPriorityService.evictAndUpdateWeightsCache();
         return priorityFactor;
     }
 
@@ -54,5 +57,7 @@ public class PriorityFactorConfigurationServiceImpl implements PriorityFactorCon
                 .orElseThrow(() -> new EntityNotFoundException("Priority Factor not found for ID: " + id));
         priorityFactor.setIsActive(false);
         priorityFactorRepository.save(priorityFactor);
+
+        driverPriorityService.evictAndUpdateWeightsCache();
     }
 }
