@@ -1,15 +1,13 @@
 package com.technonext.driver_priority_engine.model.entity;
 
-import com.technonext.driver_priority_engine.model.entity.base.AuditableEntity;
+import com.technonext.driver_priority_engine.model.entity.base.PublicIdEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Digits;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import org.hibernate.validator.constraints.Range;
 
 import java.math.BigDecimal;
 
@@ -17,7 +15,7 @@ import java.math.BigDecimal;
 @Table(name = "priority_factors", schema = "dpe")
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class PriorityFactor extends AuditableEntity {
+public class PriorityFactor extends PublicIdEntity {
 
     @Column(name = "name", unique = true, nullable = false, length = 100)
     private String name;

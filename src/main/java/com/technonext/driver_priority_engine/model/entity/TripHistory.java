@@ -1,6 +1,7 @@
 package com.technonext.driver_priority_engine.model.entity;
 
 import com.technonext.driver_priority_engine.model.entity.base.AuditableEntity;
+import com.technonext.driver_priority_engine.model.entity.base.PublicIdEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -13,7 +14,7 @@ import java.math.BigDecimal;
 @Table(name = "trip_history", schema = "dpe")
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class TripHistory extends AuditableEntity {
+public class TripHistory extends PublicIdEntity {
 
     @Column(name = "assigned_driver_id")
     private String assignedDriverId;

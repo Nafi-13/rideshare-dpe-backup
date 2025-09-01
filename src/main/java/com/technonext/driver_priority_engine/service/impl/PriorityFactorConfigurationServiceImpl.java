@@ -26,9 +26,9 @@ public class PriorityFactorConfigurationServiceImpl implements PriorityFactorCon
 
         PriorityFactor priorityFactor = new PriorityFactor();
 
-        if(Objects.nonNull(priorityFactorDTO.getId())) {
-            priorityFactor = priorityFactorRepository.findById(priorityFactorDTO.getId())
-                    .orElseThrow(() -> new EntityNotFoundException("Priority Factor not found for ID: " + priorityFactorDTO.getId()));
+        if(Objects.nonNull(priorityFactorDTO.getPid())) {
+            priorityFactor = priorityFactorRepository.findByPid(priorityFactorDTO.getPid())
+                    .orElseThrow(() -> new EntityNotFoundException("Priority Factor not found for pId: " + priorityFactorDTO.getPid()));
         }
 
         priorityFactor.setName(priorityFactorDTO.getName());
@@ -41,9 +41,9 @@ public class PriorityFactorConfigurationServiceImpl implements PriorityFactorCon
     }
 
     @Override
-    public PriorityFactor getPriorityFactor(Long id) {
-        return priorityFactorRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Priority Factor not found for ID: " + id));
+    public PriorityFactor getPriorityFactor(String pId) {
+        return priorityFactorRepository.findByPid(pId)
+                .orElseThrow(() -> new EntityNotFoundException("Priority Factor not found for ID: " + pId));
     }
 
     @Override
@@ -52,9 +52,9 @@ public class PriorityFactorConfigurationServiceImpl implements PriorityFactorCon
     }
 
     @Override
-    public void deletePriorityFactor(Long id) {
-        PriorityFactor priorityFactor = priorityFactorRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Priority Factor not found for ID: " + id));
+    public void deletePriorityFactor(String pId) {
+        PriorityFactor priorityFactor = priorityFactorRepository.findByPid(pId)
+                .orElseThrow(() -> new EntityNotFoundException("Priority Factor not found for ID: " + pId));
         priorityFactor.setIsActive(false);
         priorityFactorRepository.save(priorityFactor);
 
