@@ -78,7 +78,7 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
 
     private Map<String, Double> loadWeightsFromDB() {
         Map weights = redisService.get(PRIORITY_WEIGHTS_CACHE_KEY, Map.class);
-        if (weights.isEmpty()) {
+        if (Objects.isNull(weights) || weights.isEmpty()) {
             List<PriorityFactor> factors = priorityFactorsRepository.findAllByIsActiveTrue();
             weights = new HashMap<>();
             for (PriorityFactor factor : factors) {
