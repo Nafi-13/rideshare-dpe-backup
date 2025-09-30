@@ -3,7 +3,7 @@ spring:
     hibernate:
       ddl-auto: update
   datasource:
-    username: ${SPRING_POSTGRES_USERNAME:postgres}
+    username: ${SPRING_POSTGRES_USER:postgres}
     password: ${SPRING_POSTGRES_PASSWORD:123456}
     url: jdbc:postgresql://${SPRING_POSTGRES_HOST:localhost}:${SPRING_POSTGRES_PORT:5432}/${SPRING_POSTGRES_DB:postgres}
   data:
