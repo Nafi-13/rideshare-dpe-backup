@@ -22,3 +22,4 @@ public class RedisProperties {
         private List<String> nodes;
     }
 }
+
