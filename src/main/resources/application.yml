@@ -2,7 +2,7 @@ spring:
   application:
     name: driver-priority-engine
   profiles:
-    active: dev
+    active: staging
 server:
   port: 8087
 management:

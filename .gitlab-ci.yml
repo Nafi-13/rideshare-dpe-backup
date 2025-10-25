@@ -12,7 +12,7 @@ stages:
 
 variables:
   REGISTRY_DEV: "192.168.169.66/rideshare"
-  REGISTRY_STAGE: "registry.tnsl.rideshare/rideshare"
+  REGISTRY_STAGE: "192.168.169.66/rideshare-stage"
   IMAGE_NAME_DEV: "$REGISTRY_DEV/driver-priority-api"
   IMAGE_NAME_STAGE: "$REGISTRY_STAGE/driver-priority-api"
   #TAG: ${CI_PIPELINE_IID}
@@ -107,7 +107,7 @@ trivy_scan:
     - ./trivy clean --scan-cache --cache-dir $TRIVY_CACHE_DIR  # Clear cache to ensure fresh DB
     - ./trivy image --download-db-only --no-progress --cache-dir $TRIVY_CACHE_DIR  # Update vulnerability DB
     - ls -larth $TRIVY_CACHE_DIR
-    - ./trivy image --exit-code 0 --no-progress --format template --template "@contrib/gitlab.tpl" --output gl-container-scanning-report.json --severity $TRIVY_SEVERITY --cache-dir $TRIVY_CACHE_DIR $IMAGE_NAME_DEV:$TAG  # Generate report 
+    - ./trivy image --exit-code 0 --no-progress --format template --template "@contrib/gitlab.tpl" --output gl-container-scanning-report.json --severity $TRIVY_SEVERITY --cache-dir $TRIVY_CACHE_DIR $IMAGE_NAME_DEV:$TAG  # Generate report
     - cat gl-container-scanning-report.json
     - ./trivy image --exit-code 1 --no-progress --severity $TRIVY_SEVERITY --cache-dir CRITICAL $IMAGE_NAME_DEV:$TAG  # Fail on CRITICAL vulnerabilities
   cache:
@@ -162,7 +162,7 @@ build_image_stage:
     - docker inspect $IMAGE_NAME_STAGE:$TAG | grep -i created
     - docker images | grep -i $TAG
   tags:
-    - rideshare-stage-robi
+    - rideshare
   only:
     - staging
 
@@ -182,6 +182,6 @@ push_image_stage:
     - docker inspect $IMAGE_NAME_STAGE:$TAG | grep -i created
     - docker rmi $IMAGE_NAME_STAGE:$TAG
   tags:
-    - rideshare-stage-robi
+    - rideshare
   only:
     - staging
