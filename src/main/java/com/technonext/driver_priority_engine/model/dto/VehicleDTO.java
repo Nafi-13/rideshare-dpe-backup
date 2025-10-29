@@ -14,4 +14,6 @@ public class VehicleDTO {
     private String model;
     private String brand;
     private int year;
+    private String color;
+    private String number_plate;
 }

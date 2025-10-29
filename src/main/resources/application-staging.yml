@@ -16,18 +16,6 @@ spring:
           - ${SPRING_REDIS_NODE_A:10.0.0.11:7000}
           - ${SPRING_REDIS_NODE_B:10.0.0.12:7000}
           - ${SPRING_REDIS_NODE_C:10.0.0.13:7000}
-  kafka:
-    bootstrap-servers: ${SPRING_KAFKA_HOST:10.70.34.58}:${SPRING_KAFKA_PORT:9092}
-    consumer:
-      group-id: ${SPRING_KAFKA_CONSUMER_GROUP_ID:dpe-service-group}
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      auto-offset-reset: earliest
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.apache.kafka.common.serialization.StringSerializer
-    properties:
-      spring.json.trusted.packages: "*"
 
 app-config:
   min-score-threshold: ${MIN_SCORE_THRESHOLD:0.60}
