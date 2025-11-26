@@ -9,7 +9,7 @@ variables:
 
   # Stage var
   REGISTRY_STAGE: "192.168.169.66/rideshare-stage"
-  IMAGE_NAME_STAGE: "$REGISTRY_STAGE/driver-priority-engine-api"
+  IMAGE_NAME_STAGE: "$REGISTRY_STAGE/driver-priority-api"
   DOCKER_DRIVER: overlay2
   TZ: "Asia/Dhaka"
   TRIVY_NO_PROGRESS: "true"
