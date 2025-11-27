@@ -2,6 +2,7 @@ package com.technonext.driver_priority_engine.service.impl;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.technonext.driver_priority_engine.common.constant.Constants;
+import com.technonext.driver_priority_engine.common.exception.BadRequestAlertException;
 import com.technonext.driver_priority_engine.config.redisConfig.service.RedisService;
 import com.technonext.driver_priority_engine.model.dto.*;
 import com.technonext.driver_priority_engine.model.entity.PriorityFactor;
@@ -32,6 +33,8 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
 
     @Override
     public DpeResponse rankDrivers(DpeRequest dpeRequest) {
+
+        validateRequest(dpeRequest);
 
         List<DriverDTO> drivers = dpeRequest.getDrivers();
 
@@ -163,6 +166,13 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
         redisService.set(PRIORITY_WEIGHTS_CACHE_KEY, weights);
     }
 
+
+    private void validateRequest(DpeRequest dpeRequest) {
+        for (DriverDTO d : dpeRequest.getDrivers())
+            if (d.getAssignedVehicle() == null)
+                throw new BadRequestAlertException("Assigned Vehicle is null for driverId: " + d.getDriverId() + "",
+                        "DriverPriorityEngine", "assignedVehicleIsNull");
+    }
 
 }
 
