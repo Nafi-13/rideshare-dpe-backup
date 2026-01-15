@@ -149,8 +149,7 @@ public class DriverPriorityServiceImpl implements DriverPriorityService {
 
     private boolean isExcludedByVehicleType(DriverDTO driver, List<VehicleDTO> excludedVehicles) {
         return excludedVehicles.stream().anyMatch(excludedVehicle ->
-                driver.getAssignedVehicle().getName().equals(excludedVehicle.getName()) &&
-                        driver.getAssignedVehicle().getModel().equals(excludedVehicle.getModel()));
+                driver.getAssignedVehicle().getModel().equals(excludedVehicle.getModel()));
     }
 
     public void evictAndUpdateWeightsCache() {

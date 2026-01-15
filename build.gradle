@@ -11,8 +11,8 @@ description = 'Trip Driver Selection Service - Microservice for ranking and sele
 
 sonar {
   properties {
-    property "sonar.projectKey", "ride-share-driver-api"
-    property "sonar.projectName", "ride-share-driver-api"
+    property "sonar.projectKey", "ride-share-driver-priority-api"
+    property "sonar.projectName", "ride-share-driver-priority-api"
     property "sonar.qualitygate.wait", true
     property "sonar.token", System.getenv("SONAR_TOKEN")
     property "sonar.host.url", System.getenv("SONAR_HOST_URL")
