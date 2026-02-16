@@ -38,6 +38,7 @@ public class DataSourceConfig {
     }
 
     @Bean
+    @ConfigurationProperties("spring.datasource.write.hikari")
     public DataSource writeDataSource(@Qualifier("writeDataSourceProperties") DataSourceProperties props) {
         return props.initializeDataSourceBuilder()
                 .type(HikariDataSource.class)
@@ -45,6 +46,7 @@ public class DataSourceConfig {
     }
 
     @Bean
+    @ConfigurationProperties("spring.datasource.read.hikari")
     public DataSource readDataSource(@Qualifier("readDataSourceProperties") DataSourceProperties props) {
         return props.initializeDataSourceBuilder()
                 .type(HikariDataSource.class)
