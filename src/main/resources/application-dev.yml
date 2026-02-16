@@ -2,10 +2,31 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+#  datasource:
+#    url: jdbc:postgresql://${SPRING_POSTGRES_HOST:192.168.169.236}:${SPRING_POSTGRES_PORT:5432}/${SPRING_POSTGRES_DB:dpeservice}
+#    username: ${SPRING_POSTGRES_USER:appuser}
+#    password: ${SPRING_POSTGRES_PASSWORD:Ra!vvqgt(51421^1421}
   datasource:
-    url: jdbc:postgresql://${SPRING_POSTGRES_HOST:192.168.169.236}:${SPRING_POSTGRES_PORT:5432}/${SPRING_POSTGRES_DB:dpeservice}
-    username: ${SPRING_POSTGRES_USER:appuser}
-    password: ${SPRING_POSTGRES_PASSWORD:Ra!vvqgt(51421^1421}
+    write:
+      url: jdbc:postgresql://${SPRING_POSTGRES_WRITE_HOST:192.168.169.236}:${SPRING_POSTGRES_WRITE_PORT:5432}/${SPRING_POSTGRES_DB:dpeservice}
+      username: ${SPRING_POSTGRES_WRITE_USER:appuser}
+      password: ${SPRING_POSTGRES_WRITE_PASSWORD:Ra!vvqgt(51421^1421}
+      driver-class-name: org.postgresql.Driver
+      hikari:
+        minimum-idle: ${HIKARI_IDLE_TIMEOUT:5}
+        maximum-pool-size: ${HIKARI_MAXIMUM_POOL_SIZE:20}
+        pool-name: ${HIKARI_POOL_NAME:HikariPool-PromoService-Write}
+
+    read:
+      url: jdbc:postgresql://${SPRING_POSTGRES_READ_HOST:192.168.169.236}:${SPRING_POSTGRES_READ_PORT:5432}/${SPRING_POSTGRES_DB:dpeservice}
+      username: ${SPRING_POSTGRES_READ_USER:appuser}
+      password: ${SPRING_POSTGRES_READ_PASSWORD:Ra!vvqgt(51421^1421}
+      driver-class-name: org.postgresql.Driver
+      hikari:
+        minimum-idle: ${HIKARI_IDLE_TIMEOUT:5}
+        maximum-pool-size: ${HIKARI_MAXIMUM_POOL_SIZE:20}
+        pool-name: ${HIKARI_POOL_NAME:HikariPool-PromoService-Read}
+
   data:
     redis:
       timeout: 3s
