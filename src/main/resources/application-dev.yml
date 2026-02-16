@@ -6,16 +6,43 @@ spring:
     url: jdbc:postgresql://${SPRING_POSTGRES_HOST:192.168.169.236}:${SPRING_POSTGRES_PORT:5432}/${SPRING_POSTGRES_DB:dpeservice}
     username: ${SPRING_POSTGRES_USER:appuser}
     password: ${SPRING_POSTGRES_PASSWORD:Ra!vvqgt(51421^1421}
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_HOST:192.168.169.235}:${SPRING_KAFKA_PORT:9092}
+    producer:
+      compression-type: snappy
+      acks: all
+      batch-size: 16384
+      batch-size-boost-factor: 100
+      linger-ms: 5
+      request-timeout-ms: 60000
+      retry-count: 3
+    consumer:
+      group-id: DPE
+      batch-listener: false
+      auto-startup: true
+      concurrency-level: 3
+      session-timeout-ms: 60000
+      heartbeat-interval-ms: 10000
+      max-poll-interval-ms: 600000
+      max-poll-records: 1
+      max-partition-fetch-bytes-default: 2097152
+      max-partition-fetch-bytes-boost-factor: 1
+      poll-timeout-ms: 30000
+      enable-auto-commit: false
+      auto-offset-reset: latest
+      ack-mode: MANUAL_IMMEDIATE
+    topics:
+      test-topic: test-topic
   data:
     redis:
       timeout: 3s
-      password: ${SPRING_REDIS_PASSWORD:}
+      password: ${SPRING_REDIS_PASSWORD:nhR2yAY04Zofd45}
       client-type: lettuce
       cluster:
         nodes:
-          - ${SPRING_REDIS_NODE_A:10.0.0.11:7000}
-          - ${SPRING_REDIS_NODE_B:10.0.0.12:7000}
-          - ${SPRING_REDIS_NODE_C:10.0.0.13:7000}
+          - ${SPRING_REDIS_NODE_A:192.168.169.235:6380}
+          - ${SPRING_REDIS_NODE_B:192.168.169.235:6381}
+          - ${SPRING_REDIS_NODE_C:192.168.169.235:6382}
 
 app-config:
   min-score-threshold: ${MIN_SCORE_THRESHOLD:0.60}
