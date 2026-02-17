@@ -15,7 +15,7 @@ spring:
       hikari:
         minimum-idle: ${HIKARI_IDLE_TIMEOUT:5}
         maximum-pool-size: ${HIKARI_MAXIMUM_POOL_SIZE:20}
-        pool-name: ${HIKARI_POOL_NAME:HikariPool-PromoService-Write}
+        pool-name: ${HIKARI_POOL_NAME:HikariPool-DpeService-Write}
 
     read:
       url: jdbc:postgresql://${SPRING_POSTGRES_READ_HOST:192.168.169.236}:${SPRING_POSTGRES_READ_PORT:5432}/${SPRING_POSTGRES_DB:dpeservice}
@@ -25,7 +25,7 @@ spring:
       hikari:
         minimum-idle: ${HIKARI_IDLE_TIMEOUT:5}
         maximum-pool-size: ${HIKARI_MAXIMUM_POOL_SIZE:20}
-        pool-name: ${HIKARI_POOL_NAME:HikariPool-PromoService-Read}
+        pool-name: ${HIKARI_POOL_NAME:HikariPool-DpeService-Read}
 
   data:
     redis:
