@@ -3,19 +3,114 @@ spring:
     hibernate:
       ddl-auto: update
   datasource:
-    username: ${SPRING_POSTGRES_USER:postgres}
-    password: ${SPRING_POSTGRES_PASSWORD:123456}
-    url: jdbc:postgresql://${SPRING_POSTGRES_HOST:localhost}:${SPRING_POSTGRES_PORT:5432}/${SPRING_POSTGRES_DB:postgres}
+    write:
+      url: jdbc:postgresql://${SPRING_POSTGRES_WRITE_HOST:192.168.169.236}:${SPRING_POSTGRES_WRITE_PORT:5432}/${SPRING_POSTGRES_DB:dpeservice}
+      username: ${SPRING_POSTGRES_WRITE_USER:appuser}
+      password: ${SPRING_POSTGRES_WRITE_PASSWORD:Ra!vvqgt(51421^1421}
+      driver-class-name: org.postgresql.Driver
+      hikari:
+        minimum-idle: ${HIKARI_IDLE_TIMEOUT:5}
+        maximum-pool-size: ${HIKARI_MAXIMUM_POOL_SIZE:20}
+        pool-name: ${HIKARI_POOL_NAME:HikariPool-DpeService-Write}
+
+    read:
+      url: jdbc:postgresql://${SPRING_POSTGRES_READ_HOST:192.168.169.236}:${SPRING_POSTGRES_READ_PORT:5432}/${SPRING_POSTGRES_DB:dpeservice}
+      username: ${SPRING_POSTGRES_READ_USER:appuser}
+      password: ${SPRING_POSTGRES_READ_PASSWORD:Ra!vvqgt(51421^1421}
+      driver-class-name: org.postgresql.Driver
+      hikari:
+        minimum-idle: ${HIKARI_IDLE_TIMEOUT:5}
+        maximum-pool-size: ${HIKARI_MAXIMUM_POOL_SIZE:20}
+        pool-name: ${HIKARI_POOL_NAME:HikariPool-DpeService-Read}
   data:
     redis:
-      password: ${SPRING_REDIS_PASSWORD:password}
-      timeout: 3s
+      # Mode selection: 'cluster' or 'standalone'
+      mode: ${REDIS_MODE:cluster}
+      # Common Redis settings
+      password: ${REDIS_PASSWORD:redis123}
+      timeout: ${REDIS_TIMEOUT:5s}
+      connect-timeout: ${REDIS_CONNECT_TIMEOUT:10s}
       client-type: lettuce
+      # Standalone Configuration (used when mode=standalone)
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DATABASE:0}
+      # Cluster Configuration (used when mode=cluster)
       cluster:
-        nodes:
-          - ${SPRING_REDIS_NODE_A:10.0.0.11:7000}
-          - ${SPRING_REDIS_NODE_B:10.0.0.12:7000}
-          - ${SPRING_REDIS_NODE_C:10.0.0.13:7000}
+        nodes: ${REDIS_CLUSTER_NODES:localhost:6380,localhost:6381,localhost:6382}
+        max-redirects: ${REDIS_CLUSTER_MAX_REDIRECTS:3}
+      # Lettuce client configuration (applies to both modes)
+      lettuce:
+        # Client Resources
+        io-thread-pool-size: ${REDIS_IO_THREAD_POOL_SIZE:4}
+        computation-thread-pool-size: ${REDIS_COMPUTATION_THREAD_POOL_SIZE:4}
+        # Socket Options
+        socket:
+          keep-alive: ${REDIS_SOCKET_KEEP_ALIVE:true}
+          tcp-no-delay: ${REDIS_SOCKET_TCP_NO_DELAY:true}
+        # Client Options
+        auto-reconnect: ${REDIS_AUTO_RECONNECT:true}
+        ping-before-activate-connection: ${REDIS_PING_BEFORE_ACTIVATE:true}
+        # Connection Factory Settings
+        share-native-connection:
+          standalone: ${REDIS_SHARE_NATIVE_CONNECTION_STANDALONE:true}
+          cluster: ${REDIS_SHARE_NATIVE_CONNECTION_CLUSTER:false}
+        validate-connection: ${REDIS_VALIDATE_CONNECTION:true}
+        # Slow command monitoring threshold
+        slow-command-threshold-ms: ${REDIS_SLOW_COMMAND_THRESHOLD_MS:50}
+        # Connection pooling
+        pool:
+          enabled: ${REDIS_POOL_ENABLED:true}
+          max-active: ${REDIS_POOL_MAX_ACTIVE:20}
+          max-idle: ${REDIS_POOL_MAX_IDLE:10}
+          min-idle: ${REDIS_POOL_MIN_IDLE:5}
+          max-wait: ${REDIS_POOL_MAX_WAIT:2000ms}
+          # Pool Testing
+          test-on-borrow: ${REDIS_POOL_TEST_ON_BORROW:true}
+          test-on-return: ${REDIS_POOL_TEST_ON_RETURN:false}
+          test-while-idle: ${REDIS_POOL_TEST_WHILE_IDLE:true}
+          # Pool Eviction
+          min-evictable-idle-time: ${REDIS_POOL_MIN_EVICTABLE_IDLE_TIME:60s}
+          time-between-eviction-runs: ${REDIS_POOL_TIME_BETWEEN_EVICTION_RUNS:30s}
+          num-tests-per-eviction-run: ${REDIS_POOL_NUM_TESTS_PER_EVICTION:3}
+          # Pool Behavior
+          block-when-exhausted: ${REDIS_POOL_BLOCK_WHEN_EXHAUSTED:true}
+          jmx-enabled: ${REDIS_POOL_JMX_ENABLED:false}
+        shutdown-timeout: ${REDIS_SHUTDOWN_TIMEOUT:200ms}
+        # Cluster-specific settings
+        cluster:
+          # Cluster Client Options
+          validate-cluster-node-membership: ${REDIS_CLUSTER_VALIDATE_MEMBERSHIP:true}
+          close-stale-connections: ${REDIS_CLUSTER_CLOSE_STALE_CONNECTIONS:true}
+          # Topology Refresh
+          refresh:
+            adaptive: ${REDIS_CLUSTER_ADAPTIVE_REFRESH:true}
+            period: ${REDIS_CLUSTER_REFRESH_PERIOD:10s}
+            dynamic-refresh-sources: ${REDIS_CLUSTER_DYNAMIC_REFRESH:true}
+      # Transaction Support
+      enable-transaction-support:
+        standalone: ${REDIS_ENABLE_TRANSACTION_SUPPORT_STANDALONE:true}
+        cluster: ${REDIS_ENABLE_TRANSACTION_SUPPORT_CLUSTER:false}
+      # Cache configuration
+      cache:
+        # Default TTL in seconds (5 hours)
+        default-ttl: ${REDIS_CACHE_DEFAULT_TTL:18000}
+        # Key prefix for all cache entries
+        key-prefix: ${REDIS_CACHE_KEY_PREFIX:app}
+        # Enable cache statistics
+        enable-statistics: ${REDIS_CACHE_ENABLE_STATS:true}
+        # Cache null values
+        cache-null-values: ${REDIS_CACHE_NULL_VALUES:false}
+        # Named cache TTL configurations (in seconds)
+        ttl:
+          ultra-short: ${REDIS_CACHE_TTL_ULTRA_SHORT:60}       # 1 minute
+          short-lived: ${REDIS_CACHE_TTL_SHORT_LIVED:300}      # 5 minutes
+          medium-lived: ${REDIS_CACHE_TTL_MEDIUM_LIVED:1800}   # 30 minutes
+          long-lived: ${REDIS_CACHE_TTL_LONG_LIVED:3600}       # 1 hour
+          extra-long-lived: ${REDIS_CACHE_TTL_EXTRA_LONG:18000} # 5 hours (default)
+          daily: ${REDIS_CACHE_TTL_DAILY:86400}                # 24 hours
+          weekly: ${REDIS_CACHE_TTL_WEEKLY:604800}             # 7 days
+          permanent: ${REDIS_CACHE_TTL_PERMANENT:0}            # no expiration
 
 app-config:
   min-score-threshold: ${MIN_SCORE_THRESHOLD:0.60}
